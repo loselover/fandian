@@ -1,0 +1,38 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/deals/deals"
+  ],
+  "window": {
+    "navigationBarTitleText": "开饭转盘",
+    "navigationBarBackgroundColor": "#1B1039",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#1B1039"
+  },
+  "navigateToMiniProgramAppIdList": [
+    "wxece3a9a4c82f58c9",
+    "wxde8ac0a21135c07d",
+    "wx91d27dbf599dff74"
+  ],
+  "tabBar": {
+    "color": "#888888",
+    "selectedColor": "#2F8DFF",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "大转盘",
+        "iconPath": "assets/tabbar/home.png",
+        "selectedIconPath": "assets/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/deals/deals",
+        "text": "发现优惠",
+        "iconPath": "assets/tabbar/free.png",
+        "selectedIconPath": "assets/tabbar/free-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

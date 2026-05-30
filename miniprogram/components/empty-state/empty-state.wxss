@@ -1,0 +1,59 @@
+/* ========================================================
+   Empty State · 中式餐馆招牌风格
+   ======================================================== */
+.empty-state {
+  position: relative;
+  padding: 64rpx 32rpx 56rpx;
+  margin: 24rpx 0;
+  border: 1rpx dashed #C8A35A;
+  border-radius: 8rpx;
+  background: #FBF5E5;
+  text-align: center;
+}
+
+.empty-state::before {
+  content: '空';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80rpx;
+  height: 80rpx;
+  margin-bottom: 18rpx;
+  background: #B8362F;
+  color: #F5EBD2;
+  font-size: 36rpx;
+  font-weight: 900;
+  letter-spacing: 0;
+  transform: rotate(-6deg);
+  box-shadow: 0 4rpx 10rpx rgba(184, 54, 47, 0.25);
+}
+
+.empty-state::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 32rpx;
+  width: 60rpx;
+  height: 1rpx;
+  background: #C8A35A;
+  transform: translateX(-50%);
+}
+
+.empty-title {
+  display: block;
+  color: #231815;
+  font-size: 32rpx;
+  font-weight: 900;
+  letter-spacing: 6rpx;
+  text-indent: 6rpx;
+}
+
+.empty-desc {
+  display: block;
+  margin-top: 12rpx;
+  color: #6B5544;
+  font-size: 24rpx;
+  font-weight: 500;
+  letter-spacing: 2rpx;
+  line-height: 1.5;
+}

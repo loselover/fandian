@@ -1,0 +1,29 @@
+<view class="deals-page">
+  <view class="deals-shell">
+    <view class="deals-header">
+      <text class="deals-title">发现优惠</text>
+      <text class="deals-subtitle">饭前顺手领一张，能省一点是一点</text>
+    </view>
+
+    <view class="coupon-list">
+      <view wx:for="{{coupons}}" wx:key="id" class="coupon-card {{item.theme}}" data-id="{{item.id}}" bindtap="onTapCoupon">
+        <view class="coupon-left">
+          <view class="brand-row">
+            <text class="brand-dot">{{item.icon}}</text>
+            <text class="brand-name">{{item.brand}}</text>
+          </view>
+          <text class="coupon-main">{{item.mainText}}</text>
+          <text class="coupon-desc">{{item.description}}</text>
+        </view>
+        <view class="ticket-notch left-notch"></view>
+        <view class="ticket-notch right-notch"></view>
+        <view class="coupon-right">
+          <text class="coupon-title">{{item.title}}</text>
+          <text class="coupon-meta">{{item.meta}}</text>
+          <view class="claim-button">领取</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+

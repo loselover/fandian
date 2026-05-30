@@ -1,0 +1,87 @@
+<view class="home-page">
+  <view class="page-shell">
+    <view class="title-bar">
+      <text class="app-title">开饭转盘</text>
+      <text class="app-subtitle">{{currentMealText}}时间 · 转出这一顿</text>
+    </view>
+
+    <view class="wheel-stage">
+      <button class="share-button" open-type="share" plain>
+        <text class="share-icon">↗</text>
+        <text>分享</text>
+      </button>
+
+      <view class="wheel-wrap" bindtap="onSpin">
+        <view class="wheel-lights"></view>
+        <view class="wheel" style="transform: rotate({{wheelRotation}}deg); background: {{wheelBackground}};">
+          <view wx:for="{{wheelSegments}}" wx:key="id" class="{{wheelLabelClass}}" style="{{item.style}}">
+            <text>{{item.name}}</text>
+          </view>
+        </view>
+        <view class="pointer"></view>
+        <view class="wheel-center">
+          <view class="center-button">
+            <text wx:if="{{!loading}}">转</text>
+            <text wx:else>...</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="result-strip">
+        <text>{{spinHint}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{resultModalVisible}}" class="result-mask" bindtap="onCloseResult">
+      <view class="result-dialog" catchtap="noop">
+        <text class="result-eyebrow">转盘决定</text>
+        <text class="result-title">{{resultDishName}}</text>
+        <text wx:if="{{resultRestaurantName}}" class="result-restaurant">{{resultRestaurantName}}</text>
+        <view class="result-reasons">
+          <text wx:for="{{resultReasons}}" wx:key="*this">{{item}}</text>
+        </view>
+        <view class="result-actions">
+          <button class="result-secondary" bindtap="onSpin">再转一次</button>
+          <button class="result-primary" bindtap="onAcceptResult">就吃这个</button>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{customMenuVisible}}" class="custom-menu-mask" bindtap="onCloseCustomMenu">
+      <view class="custom-menu-dialog" catchtap="noop">
+        <text class="custom-menu-title">自定义{{currentMealText}}菜单</text>
+        <textarea
+          class="custom-menu-input"
+          value="{{customMenuDraft}}"
+          maxlength="-1"
+          cursor-spacing="80"
+          fixed
+          bindinput="onCustomMenuInput"
+          placeholder="例如：麻辣烫、寿司、炒粉、轻食"
+        ></textarea>
+        <text class="custom-menu-tip">用顿号、逗号或空格分隔，输入多少就保存多少</text>
+        <view class="custom-menu-actions">
+          <button class="custom-menu-secondary" bindtap="onCloseCustomMenu">取消</button>
+          <button class="custom-menu-primary" bindtap="onConfirmCustomMenu">使用</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="action-row">
+      <button class="ghost-button" bindtap="onCustomMenu">
+        <text class="button-icon">🍢</text>
+        <text>自定义菜单</text>
+      </button>
+      <button class="ghost-button" bindtap="onResetMenu">
+        <text>重置当前输入缓存</text>
+      </button>
+    </view>
+
+    <view class="meal-panel">
+      <view wx:for="{{mealOptions}}" wx:key="value" class="{{item.className}}" data-value="{{item.value}}" bindtap="onSelectMeal">
+        <text class="meal-icon">{{item.icon}}</text>
+        <text class="meal-label">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+</view>
